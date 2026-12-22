@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_sha256": "cbcfc106034e5a729932fec744345fe2fd337c19e70797c92977d4b446fe5163",
+  "canonical_cores": 7242,
+  "full_oriented_states": 521424,
+  "negative_orientations": 40368,
+  "transitions": 3128544,
+  "scenario_scores": 3649968,
+  "minimum_pair": 64,
+  "minimum_rounded_slack": 5020478209880538,
+  "scale": 281474976710656,
+  "strict_power": true,
+  "threshold": [
+    691,
+    2500
+  ],
+  "scope": "finite inequalities in a separate implementation, internal check"
+}

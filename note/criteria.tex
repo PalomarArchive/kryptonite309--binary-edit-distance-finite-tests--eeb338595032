@@ -1,0 +1,601 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Finite tests and signed potentials for mean binary edit distance},
+ pdfauthor={Jiarui Xu},pdfsubject={Research note on binary edit distance}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{C_{91}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\gm}{\operatorname{GM}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\Delta}
+\newcommand{\spc}{\hspace{1em}}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textsc{Finite tests for mean binary edit distance}\hfill Research note\qquad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Finite tests and signed potentials\\[4pt] for mean binary edit distance\par}
+\vspace{9pt}
+{\large Jiarui Xu\par}
+\vspace{4pt}
+{\small Research note \enspace$\cdot$\enspace 22 December 2026\par}
+\end{center}
+\begin{abstract}
+We characterize strict rational lower bounds on the limiting mean edit distance per letter
+by two finite tests. One uses a single rational evaluation of a probability generating
+function. The other uses only the total distance at one length and an integer inequality
+bounding the finite-size error. We also describe the exact budget of a pair of signed
+potentials on all finite words. Every admissible routing attains the same optimum with
+nonnegative potentials. A finite table illustrates how to produce a witness without
+enumerating all pairs at a long length. We give an explicit sampling procedure for the
+limit with a proved failure bound. The main statements have Lean proofs.
+\end{abstract}
+
+\section{Two tests at a single length}
+Write $d(a,b)$ for the minimum cost of a monotone alignment of two binary words.
+A gap costs one, an equal pair costs zero and an unequal pair costs one.
+This minimum equals the shortest edit script even if edits may occur at
+arbitrary positions. Indeed, read an alignment from left to right, editing
+immediately after the prefix already produced. Conversely, changing one source
+letter, inserting one or deleting one can raise the optimal cost by at most one.
+In a fixed alignment modify its column, add a gap column or remove the letter,
+dropping an empty column. Apply this bound backwards along a script ending at $b$.
+
+Write $E_{ij}$ for expectation over independent uniform words of lengths $i,j$, and put
+\[
+ S_n=\sum_{|a|=|b|=n}d(a,b),\qquad e_n=4^{-n}S_n,\qquad
+ Z_{ij}(t)=E_{ij}\,t^{d(a,b)} .
+\]
+Concatenating alignments gives $e_{m+n}\le e_m+e_n$. Thus
+$\C=\lim_{n\to\infty}e_n/n=\inf_{n\ge1}e_n/n$, in the notation of~\cite{catalog}.
+Each finite mean per letter bounds $\C$ from above. Which finite data certify a
+strict lower bound?
+
+\begin{theorem}\label{th:finite}
+Let $p,q$ be integers with $p\ge0$ and $q\ge1$. Each of the following conditions
+is equivalent to $p/q<\C$.
+\begin{enumerate}
+\item For some integer $k\ge1$ and rational $0<t\le1$,
+\begin{equation}\label{eq:moment}
+ \big((k+1)^2 Z_{kk}(t)\big)^q < t^{pk+4q}.
+\end{equation}
+\item There are positive integers $s,k$ such that, with $m=2s(s+1)$,
+\begin{align}
+ (k+1)(s+1)^4(m-1)^k&\le s^4m^k,\label{eq:size}\\
+ (ps+q)k\,4^k&< qsS_k.\label{eq:mean}
+\end{align}
+\end{enumerate}
+For each $s\ge1$, arbitrarily large $k$ satisfy~\eqref{eq:size}.
+Every such positive $k$ satisfies
+\begin{equation}\label{eq:error}
+ 0\le e_k/k-\C\le 1/s .
+\end{equation}
+\end{theorem}
+
+The two finite tests allow exhaustive computation. Their size can be prohibitive.
+Sections~\ref{sec:plan}--\ref{sec:table} develop a second approach based on local
+inequalities for functions of two words.
+
+\sect{Cutting a path through one layer}\label{sec:cut}
+Fix $x>0$ and $0<t\le1$. Define the weight and its mean by
+\[
+ A(a,b)=x^{|a|+|b|}t^{d(a,b)},\qquad M_{ij}=E_{ij} A=x^{i+j}Z_{ij}(t).
+\]
+A layer consists of all length pairs with a given sum. The next argument converts
+information about a square into a bound for a whole layer.
+
+\begin{lemma}\label{le:square}
+For $i+j=k$, one has $Z_{ij}(t)^2\le Z_{kk}(t)$.
+If $k\ge1$ and
+\begin{equation}\label{eq:price}
+ x^{2k}(k+1)^2 Z_{kk}(t)\le t^4,
+\end{equation}
+then $M_{ij}\le (1+x)^k$ for every $i,j\ge0$.
+\end{lemma}
+\begin{proof}
+Concatenate a random pair of lengths $(i,j)$ with an independent pair of lengths
+$(j,i)$. The combined words are independent and uniform of length $k$. The optimal
+cost is at most the sum of the two costs. Since $t\le1$, the expected discount is at
+least $Z_{ij}(t)Z_{ji}(t)$. Symmetry proves the first assertion. Under~\eqref{eq:price}
+it follows that $\sum_{u+v=k} M_{uv}\le t^2$.
+
+Take a pair $(a,b)$ with $|a|+|b|\ge k$. Cut an optimal alignment at the first
+vertex at which the total number of letters consumed is $k$. If no such vertex
+exists, one diagonal step jumps from $k-1$ to $k+1$. Replace that step by two
+gaps, increasing the cost by at most two, and cut between them. For at least one
+split $a=a'a''$, $b=b'b''$ with $|a'|+|b'|=k$ we have
+\[
+ d(a',b')+d(a'',b'')\le d(a,b)+2 .
+\]
+Consequently $t^2 A(a,b)$ is bounded by the sum of $A(a',b')A(a'',b'')$ over
+all such splits. The choice of a good split can depend on the entire pair.
+For each fixed split the two pieces are independent, so averaging gives
+\begin{equation}\label{eq:renew}
+ t^2 M_{ij}\le
+ \sum_{\substack{u+v=k\\u\le i,\;v\le j}}M_{uv}M_{i-u,j-v}
+ \qquad(i+j\ge k).
+\end{equation}
+For $i+j<k$ we have $M_{ij}\le x^{i+j}\le(1+x)^k$. Induct on $i+j$ in
+\eqref{eq:renew} and use the layer bound to finish.
+\end{proof}
+
+\paragraph{Sufficiency of the moment test.}
+Assume~\eqref{eq:moment}. Put $D=(k+1)^2 Z_{kk}(t)>0$. Choose $x>0$ with
+\[
+  t^{-pk}<x^{2qk}<t^{4q}/D^q .
+\]
+This gives both~\eqref{eq:price} and $x^{2q}t^p>1$. By the arithmetic--geometric
+mean inequality,
+\[
+ x^{2n}t^{e_n}\le M_{nn}\le(1+x)^k .
+\]
+Taking $n$th roots gives $x^2t^{\C}\le1$, hence $p/q<\C$. The argument
+works for real $t$ as well. The case $t=1$ cannot pass~\eqref{eq:moment}.
+
+\sect{Controlling the finite-size error}\label{sec:rate}
+To go from a mean to a generating function we use a multiplicative version of
+a bounded-differences estimate. The geometric mean below is over the entire cube.
+
+\begin{lemma}\label{le:cube}
+Suppose $G>0$ on the binary cube of dimension $m$ and
+$tG(u)\le G(v)$ for every ordered pair of neighbours, where $0<t\le1$.
+If $c>0$ and $(1+t)^2\le 4tc^2$, then
+$\avg G\le c^m\gm G$.
+\end{lemma}
+\begin{proof}
+For neighbours with values $u,v$ the inequality $(v-tu)(u-tv)\ge0$ gives
+$t(u+v)^2\le(1+t)^2uv$. Thus $(u+v)/2\le c\sqrt{uv}$.
+Average out one coordinate. The remaining neighbour inequalities persist by
+addition, and the geometric mean of the new values is at most $c$ times the
+original geometric mean. Iteration proves the claim.
+\end{proof}
+
+Changing one letter of one word changes the cost of any fixed alignment by
+at most one. Applying this in both directions to optimal alignments bounds the
+change in $d$ by one. Thus $G=t^d$ on $2k$ bits satisfies Lemma~\ref{le:cube},
+and
+\begin{equation}\label{eq:reverse}
+ Z_{kk}(t)\le c^{2k}t^{e_k}.
+\end{equation}
+
+\begin{proposition}\label{prop:prec}
+Fix positive integers $s,k$. Take $0<a<1$, $c>0$ and $t=a^{2s}$ with
+$(1+t)^2\le4tc^2$. Suppose the length satisfies
+\begin{equation}\label{eq:enough}
+ (k+1)(ca)^k\le t^2 .
+\end{equation}
+Then~\eqref{eq:error} holds. For every $p/q$ as in Theorem~\ref{th:finite}
+with $p/q+1/s<e_k/k$, condition~\eqref{eq:moment} holds for this $t$.
+\end{proposition}
+\begin{proof}
+Combine~\eqref{eq:reverse} and the square of~\eqref{eq:enough} to obtain
+\[
+ (k+1)^2Z_{kk}(t)\le t^4 a^{-2k}t^{e_k}
+             =t^{4+e_k-k/s}.
+\]
+If $p/q<e_k/k-1/s$, raising to the power $q$ yields~\eqref{eq:moment}.
+By Section~\ref{sec:cut}, every nonnegative rational below $e_k/k-1/s$
+is strictly below $\C$. Since $\C\ge0$, density gives the desired inequality.
+The reverse inequality $\C\le e_k/k$ follows from subadditivity.
+\end{proof}
+
+\paragraph{Choice of parameters.}
+Set $\delta=1/(s(s+1))$, $a=1-\delta$ and $c=1+\delta/2$.
+Bernoulli's inequality gives $a^s\ge1-s\delta=s/(s+1)$. Therefore
+\[
+ (1-a^s)^2\le s^2\delta^2=\delta\,s/(s+1)\le \delta a^s .
+\]
+This says $1+t\le2ca^s$, as required. Also $ca\le1-1/m$ for $m=2s(s+1)$,
+and $t^2\ge(s/(s+1))^4$. Thus the integer comparison~\eqref{eq:size}
+implies~\eqref{eq:enough}.
+
+\sect{What the finite tests establish}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:finite}]
+For fixed $s$, the quantity $(k+1)(1-1/m)^k$ tends to zero.
+Thus~\eqref{eq:size} holds for arbitrarily large $k$. By the preceding choice of
+parameters and Proposition~\ref{prop:prec}, each of these lengths has the claimed
+error bound. Inequality~\eqref{eq:mean} says $p/q+1/s<e_k/k$, so the two integer
+tests imply $p/q<\C$.
+
+Conversely, if $p/q<\C$, take $s$ with $1/s<\C-p/q$ and any positive $k$
+passing~\eqref{eq:size}. Since $\C\le e_k/k$, we obtain~\eqref{eq:mean}.
+The rational $t=(1-1/(s(s+1)))^{2s}$ then satisfies~\eqref{eq:moment} by
+Proposition~\ref{prop:prec}. Sufficiency of~\eqref{eq:moment} was proved in
+Section~\ref{sec:cut}.
+\end{proof}
+
+\paragraph{Size of the computation.}
+For fixed $s$, the ratio of the left side of~\eqref{eq:size} to the right side
+changes by the factor $(k+2)(m-1)/((k+1)m)$ at the next length. The ratio starts
+above one, increases up to a possible tie and then decreases to zero. This permits
+an integer check of the first successful length by testing it and its predecessor.
+The companion script \code{lengths.py} gives the following values.
+\begin{center}
+\begin{tabular}{r@{\hspace{21pt}}rrrrrr}
+\toprule
+$s$ & 2 & 5 & 10 & 20 & 50 & 100\\
+\midrule
+First $k$ & 68 & 401 & 1\,719 & 7\,674 & 56\,174 & 252\,032\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column would require $2^{504064}$ ordered pairs in a direct computation
+of $S_k$. These lengths come from one sufficient inequality. They give no lower
+bound on the computational cost of other methods.
+
+\paragraph{An approximation procedure.}
+Given $s$, increase $k$ until~\eqref{eq:size} holds, then compute $S_k$
+by the ordinary alignment recurrence over all pairs. The interval
+\[
+ \left[\max\left\{0,\frac{S_k}{k4^k}-\frac1s\right\},
+             \frac{S_k}{k4^k}\right]
+\]
+contains $\C$. Its length is at most $1/s$. This procedure terminates even
+when a proposed rational threshold equals $\C$. A search for a strict
+certificate at that threshold would have no such guarantee.
+
+\paragraph{Relation to earlier work.}
+Mean convergence rates for optimal alignments have a substantial history. See
+Lember, Matzinger and Torres~\cite[Theorem 1.1]{lmt} and Hauser, Matzinger
+and Popescu~\cite[Lemma 2.2]{hmp}. In the latter framework a score of zero for
+a match and minus one for any other column gives the negative edit distance.
+Our use of cutting and concentration is related to these arguments.
+Bilardi and Schimd~\cite[Section 4.1]{bs} use bounded differences for sampling
+error at fixed length. Here the error in~\eqref{eq:error} is the deterministic
+difference between a finite mean and its limit.
+
+The feature of~\eqref{eq:moment} is that the distribution at one length, evaluated
+at one rational point, suffices. A rectangle and its transpose are compared
+before summing over possible cuts. The loss for a skipped layer appears explicitly
+as $4q$ in the exponent. The integer version uses no transcendental evaluation.
+We make no priority claim for the order of convergence or the underlying
+concentration and partition methods.
+
+\sect{The exact cost of a signed pair}\label{sec:plan}
+Let $\mathcal W$ be the finite binary words, including the empty word $\e$.
+A field is a real function on $\mathcal W^2$. For a field $F$ define
+\[
+ P_1F(a,b)=\frac{F(0a,b)+F(1a,b)}2,\qquad
+ P_2F(a,b)=\frac{F(a,0b)+F(a,1b)}2 .
+\]
+For $A\ge0$ and a real budget $K$, a \emph{plan} is a pair of fields $L,R$
+such that, pointwise,
+\begin{equation}\label{eq:local}
+ L+R\ge0,\qquad A+P_1L+P_2R\le L+R,
+\end{equation}
+and for every $n\ge0$,
+\begin{equation}\label{eq:in}
+ I_n=\sum_{j=0}^n (E_{0j}L+E_{j0}R)\le K .
+\end{equation}
+Both components are counted at the root. Either component may be negative.
+Write $T_m F=\sum_{i+j=m}E_{ij}F$ and $\tr_n A=\sum_{m=0}^n T_m A$.
+
+A routing is a field $0\le w\le1$ with $w(\e,b)=0$ for $b\ne\e$ and
+$w(a,\e)=1$ for $a\ne\e$. The root value is free. Define
+\[
+ \Phi_w(H)=A+P_1(wH)+P_2((1-w)H).
+\]
+
+\begin{theorem}\label{th:plan}
+A plan of budget $K$ exists if and only if $\tr_n A\le K$ for every $n$.
+If the partial sums are bounded, their supremum $v$ is the minimum budget.
+For every routing $w$ there is a nonnegative solution $H=\Phi_w(H)$
+that is pointwise least among all nonnegative $G$ with $\Phi_w(G)\le G$.
+It has $H(\e,\e)=v$, and $L=wH$, $R=(1-w)H$ attain budget $v$.
+\end{theorem}
+\begin{proof}
+Set $F=L+R$. Summing~\eqref{eq:local} on layer $m$ gives
+\[
+ T_m A+T_{m+1}F\le T_m F+E_{0,m+1}L+E_{m+1,0}R .
+\]
+Indeed $P_1$ and $P_2$ each omit just one endpoint on the next layer.
+Telescoping gives $\tr_n A+T_{n+1}F\le I_{n+1}$. This proves necessity.
+
+For sufficiency fix a routing. Set $H_0=0$ and $H_{j+1}=\Phi_w(H_j)$.
+These fields increase by positivity. The two omitted endpoint terms vanish,
+so $T_m H_{j+1}=T_m A+T_{m+1}H_j$. Hence
+\[
+ T_m H_{j+1}=\sum_{i=m}^{m+j}T_i A\le v,\qquad
+ H_{j+1}(\e,\e)=\tr_j A .
+\]
+At a fixed word pair of total length $m$ this implies $H_j(a,b)\le2^m v$.
+The pointwise limit $H$ solves the equation since the sums are finite.
+Every nonnegative supersolution dominates each iterate and hence $H$.
+The root has value $v$. With the stated split, $I_n=v$ for all $n$.
+\end{proof}
+
+\sect{Two complete criteria with unrestricted history}\label{sec:dual}
+Return to $A(a,b)=x^{|a|+|b|}t^{d(a,b)}$. Call $x,t$ admissible for $p,q$ if
+$x>0$, $0<t\le1$ and $x^{2q}t^p>1$. A word weight is a nonnegative function
+$f$ with $\prod_{|a|=n} f(a)=1$ at every length, including zero. This makes
+each value positive.
+
+\begin{theorem}\label{th:dual}
+For $p,q$ as in Theorem~\ref{th:finite}, the following are equivalent.
+\begin{enumerate}
+\item $p/q<\C$.
+\item Some admissible $x,t$ and word weight $f$ give a plan of finite
+budget for the source $A(a,b)f(a)f(b)$.
+\item There are admissible $x,t$ and a value $v\ge0$ such that for every routing
+$w$ the unweighted equation $H=\Phi_w(H)$ has a nonnegative solution with
+root value $v$ that is least among all nonnegative supersolutions.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the second assertion, Theorem~\ref{th:plan} bounds each diagonal term by
+the budget. The geometric mean of the two word factors is one, so
+\[
+ x^{2n}t^{e_n}\le E_{nn}\big(A(a,b)f(a)f(b)\big)\le K .
+\]
+Taking roots as in Section~\ref{sec:cut} gives the first assertion.
+The third implies the second with $f=1$. Use, for example, the routing
+$w(a,b)=\one_{\{a\ne\e\}}$. The split of its solution satisfies
+\eqref{eq:local}--\eqref{eq:in} with budget $v$ by the axis conditions.
+
+Suppose now that $p/q<\C$. Choose an integer $j>0$ with $pj+2\le\C qj$.
+Let $s=qj$, $u=pj+1$, $\delta=1/(16s^2)$, $a=1-\delta$,
+$c=1+\delta/2$, $t=a^{2s}$, $x=a^{-u}$. Then $x^{2q}t^p=a^{-2q}>1$
+and $r=ca<1$. Since $a^s\ge1-s\delta\ge15/16$, we have
+$(1-a^s)^2\le s^2\delta^2=\delta/16\le\delta a^s$. As in
+Section~\ref{sec:rate},~\eqref{eq:reverse} applies. Using
+$se_n\ge(u+1)n$ gives
+\[
+ x^{2n} Z_{nn}(t)\le r^{2n},\qquad E_{ij}A\le r^{i+j}
+\]
+by the rectangle comparison in Lemma~\ref{le:square}. The triangular sums
+are bounded by $\sum_{m\ge0}(m+1)r^m=(1-r)^{-2}$. Theorem~\ref{th:plan}
+gives the third assertion, with the prices chosen before the routing.
+\end{proof}
+
+The least-solution argument is related to positive iterations for Poisson
+equations~\cite[Theorem 1.3]{eberle}. Here the coefficients at a word pair need
+not sum to at most one. Layer conservation supplies the bound. At a fixed
+source, signed components cannot lower the unrestricted minimum budget.
+Restricting the history changes the feasible set and this conclusion need not
+carry over.
+
+\sect{A finite witness for the signed criterion}\label{sec:table}
+\begin{proposition}\label{prop:witness}
+The second condition in Theorem~\ref{th:dual} holds at the prices
+\[
+ x=\frac{108946200391151}{10^{14}},\qquad
+ t=\frac{53794443759467}{10^{14}}
+\]
+for $p=691$ and $q=2500$. Consequently $\C>691/2500$.
+\end{proposition}
+\begin{proof}
+We describe the finite computation in the accompanying Lean source.
+It adapts the signed inequality of~\cite{xu} to the unpadded criterion.
+Write $\bar a=a0^4$, $\bar b=b0^4$. The letters at the front are the newest.
+For each of the first four letters of $\bar a$, record that letter and the
+change in distance to $\bar b$ when deleting it after all newer letters on
+its side have been deleted. This gives one arm of a state $S$. Interchanging
+the words gives the other arm. Each change is in $\{-1,0,1\}$.
+Swapping the arms gives $S^*$. At the empty pair each arm has four copies
+of $(0,1)$.
+
+Prepend a bit $h$ to the first word. At the far end of the opposite arm let
+the incoming changes for the two possible bits be $(u_0,u_1)$.
+Each is in $\{-1,0,1\}$ and $|u_0-u_1|\le1$ by a single substitution.
+Starting with $u=u_h$, read the opposite arm from oldest to newest. For a
+letter $b$ with recorded change $r$, the edit recurrence gives
+\[
+ g=\min\{1,r+\min(u+1,\one_{\{h\ne b\}})\}.
+\]
+Replace $r$ by $r+u-g$ and pass $g$ on as the next $u$. Finally prepend
+$(h,-g)$ to the first arm and drop its last entry. Denote the successor and
+final change by $S_h,g_h$.
+
+The data supply positive prices $z_h(a)$ depending on the first three
+padded letters, with $z_0z_1=1$ and $xtz_h\le 99/100$.
+Define $f(\e)=1$, $f(ha)=z_h(a)f(a)$, which gives product one at every
+length. Let $B=2^{48}$. For the signed integer table $P$ set
+\[
+ W(S)=\max_{(u_0,u_1)}\sum_{h=0}^1
+    \left\lceil Bxz_h(a)t^{g_h}P(S_h)/2\right\rceil .
+\]
+The checks cover the seed, closure under swaps and all seven incoming pairs,
+$P\le2^{29}$, $P(S)+P(S^*)>0$ and
+\[
+ W(S)+W(S^*)<B\big(P(S)+P(S^*)\big).
+\]
+Put $M=x^{|a|+|b|}t^{d(\bar a,\bar b)}f(a)f(b)$ and set
+$(L,R)=BM(P(S),P(S^*))$. The last comparison leaves at least one unit by
+integrality, so the local inequality holds with source $M$. Appending a
+common suffix cannot increase the distance. Thus $M\ge A(a,b)f(a)f(b)$.
+On either axis at length $j$, the absolute length difference gives the upper bound
+$B\cdot 2^{29}(99/100)^j$ for the relevant component. Budget $200B\cdot 2^{29}$ suffices.
+Finally integer arithmetic verifies $x^{5000}t^{691}>1$.
+\end{proof}
+
+\sect{A confidence procedure for the limit}\label{sec:stats}
+Enumerating $4^k$ pairs is expensive even at moderate lengths. The deterministic
+error bound also has an application when only a small part of this space is sampled.
+
+\begin{theorem}\label{th:coverage}
+Choose positive integers $s,k$ satisfying~\eqref{eq:size}. Take $r\ge1$
+independent pairs of independent uniform binary words of length $k$, and let $Y$
+be the sum of their edit distances. For a nonnegative integer $u$, put
+\[
+ J(Y)=\left[\frac{Y-u}{kr}-\frac1s,\ \frac{Y+u}{kr}\right].
+\]
+For all $0<t\le1$ and $c>0$ with $(1+t)^2\le4tc^2$,
+\begin{equation}\label{eq:tail}
+ \Pr\{\C\notin J(Y)\}\le 2c^{2kr}t^u .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The function $t^{-d}$ satisfies the same neighbour inequalities as $t^d$.
+Apply Lemma~\ref{le:cube} to each discount, then use independence, to obtain
+\[
+ \E t^Y\le c^{2kr}t^{r e_k},\qquad
+ \E t^{-Y}\le c^{2kr}t^{-r e_k}.
+\]
+On $Y<r e_k-u$ the first random variable is at least $t^{r e_k-u}$.
+On $Y>r e_k+u$ the second is at least $t^{-r e_k-u}$.
+Each tail therefore has probability at most $c^{2kr}t^u$.
+On the complement of their union, the interval before subtracting $1/s$
+from the lower endpoint covers $e_k/k$. Now apply~\eqref{eq:error}.
+\end{proof}
+
+\paragraph{A fully specified design.}
+Take $k=2^{22}=4\,194\,304$, $r=8$, $u=24\,576$ and $s=370$. Let
+\[
+ t=\left(\frac{4093}{4096}\right)^2=\frac{16752649}{16777216},
+ \qquad c=\frac{33529865}{33529856}.
+\]
+These give equality in $(1+t)^2\le4tc^2$. The integral test~\eqref{eq:size}
+holds, and the failure probability in~\eqref{eq:tail} is strictly below
+$1/30\,000\,000$. The width is $2u/(kr)+1/s=1579/378880$.
+
+\paragraph{Checking the constants.}
+The formal proof avoids evaluating the huge powers in~\eqref{eq:size} directly.
+With $B=2^{128}$, round a nonnegative rational $a/b$ up to
+$h_0/B$ with $h_0=\lceil Ba/b\rceil$. Set $h_{j+1}=\lceil h_j^2/B\rceil$.
+Induction gives $(a/b)^{2^j}\le h_j/B$. Apply this to $(m-1)/m$ at depth 22,
+where $m=2s(s+1)$, to $c$ at depth 26 and to $t^3$ at depth 13.
+The resulting upper bounds pass both comparisons by integer arithmetic.
+The proof uses no sampled distance.
+
+\sect{One evaluation of the procedure}\label{sec:observed}
+The computation in this section illustrates the rule on page~\pageref{sec:stats}.
+All distances here are measured values. The mathematical guarantee concerns
+the procedure under the stated sampling law.
+
+\paragraph{Inputs.}
+The sample size, lengths, parameters and rule for keeping all pairs were
+recorded locally before computing the distances. A single call to Python's
+\code{secrets.token\_bytes} supplied $8\,388\,608$ bytes. The first two
+blocks of $524\,288$ bytes form the first pair, and so on, reading each
+byte from the least significant bit. The archive includes these bytes,
+the plan and their digests. The record has no external timestamp.
+
+\begin{center}
+\begin{tabular}{cr@{\hspace{3em}}cr}
+\toprule
+Pair & Distance & Pair & Distance\\
+\midrule
+1 & $1\,204\,841$ & 5 & $1\,204\,755$\\
+2 & $1\,204\,505$ & 6 & $1\,204\,805$\\
+3 & $1\,204\,902$ & 7 & $1\,204\,467$\\
+4 & $1\,204\,600$ & 8 & $1\,204\,631$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Result.}
+Summing all eight distances gives $Y=9\,637\,506$. The observed mean
+per letter is $4\,818\,753/16\,777\,216$. Direct substitution gives
+\[
+ J(Y)=\left[\frac{880807417}{3103784960},\
+             \frac{4831041}{16777216}\right]
+ \subseteq [0.28378493,\,0.28795249].
+\]
+The displayed decimals are rounded outwards. The one-sided correction
+accounts for a possible gap between $e_k/k$ and $\C$. Both endpoints
+depend on the inputs. Neither is a deterministic bound on $\C$.
+Theorem~\ref{th:coverage} bounds the frequency of misses over fresh
+independent uniform inputs. It assigns no posterior probability to this
+particular interval.
+
+\paragraph{Computational checks.}
+Two implementations of bit-vector dynamic programming~\cite{myers} agree on
+all eight pairs. One updates strips with explicit boundary differences.
+The other propagates carries along the full pattern and exchanges the roles
+of the words. Both share the algorithmic idea, source file and compiler.
+Checks against ordinary dynamic programming include $65\,536$ ordered
+pairs of eight-bit words with a common zero suffix and $48$ windows from
+the stored sample. The short reference calculation can omit the common
+suffix since matching equal terminal letters is optimal.
+
+\paragraph{Scope of the guarantee.}
+In Lean, \code{Grid91.Dual.confidence} and \code{Grid91.Dual.design}
+prove Theorem~\ref{th:coverage} and the numerical failure bound on
+page~\pageref{sec:stats}. They do not certify the random generator, the
+distance code or the observations. For replay instructions see
+\code{confidence/README.md}. The outputs are in \code{confidence/measurements.json}.
+
+\sect{Verification, scope and provenance}\label{sec:scope}
+\paragraph{Storage and coverage.}
+The table in \code{Solution/K4Data.lean} uses $7\,242$ oriented rows for the
+newest three entries on each arm, modulo simultaneous bit complement.
+A fourth entry has six possibilities. The potential uses the fourth entry
+on the first arm, encoding its bit relative to the newest opposite bit.
+The two possibilities with change $+1$ share a value. This gives five signed
+values per row. The transition cost for the first direction depends on the
+other fourth entry, since the first one drops out. The residual is the sum of
+$BP(S^*)-W(S)$ and $BP(S)-W(S^*)$, each depending on one fourth entry. Taking two minima covers all pairs, including pairs
+never reached by words. The lookup compares decoded arms. An incorrect
+index cannot establish closure by itself.
+
+\paragraph{What is checked.}
+The Lean 4.36.0 project compares fifteen declarations.
+In \code{BinaryInput}, \code{script\_minimum} proves the edit-script equivalence and
+\code{uniform} checks the enumeration. In \code{Grid91.Dual}, \code{moment\_iff}, \code{finite\_iff}, \code{length\_exists}
+and \code{error\_bound} give Theorem~\ref{th:finite}.
+Theorems~\ref{th:plan} and~\ref{th:dual} correspond to \code{plan\_iff},
+\code{optimum}, \code{signed\_iff} and \code{routing\_iff}.
+Section~\ref{sec:observed} identifies both sampling results. In \code{Edit91} we check \code{converges},
+\code{witness} and \code{strict}. The last two give Proposition~\ref{prop:witness}.
+The solution uses the standard axioms of propositional extensionality,
+classical choice and soundness of quotients. Its finite tests reduce in
+the kernel. The exposition uses roots and geometric means for readability.
+The formal arguments compare integer powers. Table discovery, the example
+lengths on page~4 and the literature comparison are outside the formal claims.
+
+The larger certificates associated with~\cite{xu} and the project's
+width-eight manuscript are separate. Neither large bound is imported or
+verified here. The numerical example is weaker and serves to connect a
+finite witness to the unrestricted theory. Completeness of a hierarchy of
+fixed windows remains open in this work.
+
+\paragraph{Contributions and checks.}
+Jiarui Xu directed the project. ChatGPT and OpenAI Codex were used for
+proof discovery, parameter selection, Lean formalization, arithmetic and
+computational checks, literature comparison and writing. Xu recompiled the
+Lean project and checked the lower-bound statement against the definition
+of problem 91a. No step-by-step human verification of the proof or
+independent third-party replication is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bs} G.~Bilardi and M.~Schimd.
+Computable bounds and Monte Carlo estimates of the expected edit distance.
+\emph{Information} \textbf{17} (2026), 685.
+\href{https://doi.org/10.3390/info17070685}{doi:10.3390/info17070685}.
+\bibitem{eberle} A.~Eberle. \emph{Markov Processes}.
+University of Bonn lecture notes, 2020.
+\href{https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/MarkovProcesses1920/MarkovProcesses1920.pdf}{Theorem 1.3}.
+\bibitem{hmp} R.~Hauser, H.~Matzinger and I.~Popescu.
+An upper bound on the convergence rate of a second functional in optimal sequence alignment.
+\href{https://arxiv.org/abs/1409.7713}{arXiv:1409.7713}.
+\bibitem{lmt} J.~Lember, H.~Matzinger and F.~Torres.
+The rate of the convergence of the mean score in random sequence comparison.
+\href{https://arxiv.org/abs/1011.2688}{arXiv:1011.2688}.
+\bibitem{myers} G.~Myers. A fast bit-vector algorithm for approximate string matching
+based on dynamic programming. \emph{J.~ACM} \textbf{46} (1999), 395--415.
+\href{https://doi.org/10.1145/316542.316550}{doi:10.1145/316542.316550}.
+\bibitem{catalog} Optimization Problems contributors.
+Average edit distance between two random binary strings.
+\href{https://github.com/teorth/optimizationproblems/blob/35cc8aa3c80a7d950d2c5b0ba3cc6c052a82a359/constants/91a.md}{Problem 91a, snapshot \code{35cc8aa}}.
+\bibitem{xu} J.~Xu. Signed potentials on edit-distance squares.
+\href{https://github.com/kryptonite309/binary-edit-distance-squares/blob/a9fa94ce55ac85e8afd9989c2aadbc6ce96d9557/paper/main.pdf}{Working paper v1.0, 21 December 2026}.
+\end{thebibliography}
+\endgroup
+\end{document}

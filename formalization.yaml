@@ -1,0 +1,225 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Finite tests and signed potentials for mean binary edit distance
+  description: >-
+    For two independent uniform binary words of length $n$, let $e_n$ be the
+    expected unit-cost edit distance and $C_{91}$ the limit of $e_n/n$.
+    The minimum alignment cost equals the least number of unrestricted
+    insertions, deletions and substitutions. Each strict rational lower
+    bound with nonnegative numerator has a finite
+    certificate using one rational evaluation of the probability generating
+    function at one length. A second exact test uses the total distance at
+    one length and integer arithmetic. For every positive integer $s$ an
+    explicit size condition guarantees $0\le e_n/n-C_{91}\le 1/s$ and holds
+    at arbitrarily large lengths. This yields a two-sided confidence rule
+    for the limit. For eight independent pairs at length $2^{22}$ the
+    specified rule has probability of a miss below $1/30000000$ under
+    the uniform product law. We also characterize strict lower bounds
+    by signed potentials with unrestricted history and by least nonnegative
+    solutions for every admissible routing. For a fixed nonnegative source
+    with bounded triangular sums the least budget equals their supremum.
+    A width-four certificate gives a concrete signed witness and proves
+    $C_{91}>691/2500$. No larger numerical certificate is asserted here.
+  authors: ["Jiarui Xu"]
+  responsible_maintainers: ["Jiarui Xu"]
+  license: MIT
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: ["60C05", "68R15"]
+
+sources:
+  - title: Finite tests and signed potentials for mean binary edit distance
+    id: note/criteria.tex
+    type: paper
+    authors: ["Jiarui Xu"]
+    relationship: formalizes
+    location: "Sections 1 to 10, Theorems 1, 5, 6 and 8 and Proposition 7"
+    note: >-
+      Companion note at the same snapshot, prepared alongside the proof.
+      The formal description uses natural powers and ordered pairs, including equal words.
+  - title: Signed potentials on edit-distance squares
+    id: https://github.com/kryptonite309/binary-edit-distance-squares/blob/a9fa94ce55ac85e8afd9989c2aadbc6ce96d9557/paper/main.pdf
+    type: paper
+    authors: ["Jiarui Xu"]
+    relationship: adapts
+    location: Version 1.0, 21 December 2026
+    note: >-
+      The signed inequality and square dynamics are antecedents. The earlier
+      seven-letter computation is not a dependency or a result of this project.
+      The new finite example uses a three-letter core and a fourth letter.
+  - title: Signed potentials and five-column certificates for random binary edit distance
+    type: paper
+    authors: ["Jiarui Xu"]
+    relationship: adapts
+    location: "Project working draft version 2.0 dated 22 December 2026, Sections 6 and 10"
+    note: >-
+      Unreleased companion draft. The five-column representation and the small
+      example come from that development. All their data and logical dependencies
+      used here are included in this repository. The separate width-eight
+      numerical result and its native computations are outside the claims here.
+  - title: Average edit distance between two random binary strings
+    id: https://github.com/teorth/optimizationproblems/blob/35cc8aa3c80a7d950d2c5b0ba3cc6c052a82a359/constants/91a.md
+    type: other
+    relationship: background
+    location: Problem 91a, definition of the constant
+    note: Provides the problem and notation. The numerical records are not hypotheses.
+  - title: The rate of the convergence of the mean score in random sequence comparison
+    authors: ["Jüri Lember", "Heinrich Matzinger", "Felipe Torres"]
+    id: https://arxiv.org/abs/1011.2688
+    type: paper
+    relationship: background
+    location: Theorem 1.1
+    note: Convergence rates by partitions and concentration for optimal alignments.
+  - title: An upper bound on the convergence rate of a second functional in optimal sequence alignment
+    authors: ["Raphael Hauser", "Heinrich Matzinger", "Ionel Popescu"]
+    id: https://arxiv.org/abs/1409.7713
+    type: paper
+    relationship: background
+    location: Lemma 2.2
+    note: An earlier bound for symmetric scoring functions. No rate theorem is imported.
+  - title: Computable bounds and Monte Carlo estimates of the expected edit distance
+    authors: ["Gianfranco Bilardi", "Michele Schimd"]
+    id: https://doi.org/10.3390/info17070685
+    type: paper
+    relationship: background
+    location: "Section 4.1"
+    note: The one-letter change bound is proved from alignments here.
+  - title: Markov Processes
+    authors: ["Andreas Eberle"]
+    id: https://wt.iam.uni-bonn.de/fileadmin/WT/Inhalt/people/Andreas_Eberle/MarkovProcesses1920/MarkovProcesses1920.pdf
+    type: other
+    relationship: background
+    location: "University of Bonn lecture notes, 2020, Theorem 1.3"
+    note: A comparison for the idea of a least nonnegative solution, not an invoked theorem.
+  - title: A fast bit-vector algorithm for approximate string matching based on dynamic programming
+    authors: ["Gene Myers"]
+    id: https://doi.org/10.1145/316542.316550
+    type: paper
+    relationship: background
+    location: "Journal of the ACM 46 (1999), 395-415"
+    note: The example computation uses bit vectors. It is outside the formal claims.
+
+related_formalizations:
+  - id: https://github.com/kryptonite309/binary-edit-distance-squares/releases/tag/v1.0
+    relationship: builds-on
+    note: >-
+      The earlier public release includes dependency records. The present Lean
+      development reuses and adapts project-local alignment and square proofs,
+      including the local implementation behind the earlier paper. The earlier
+      large native tests have been omitted. The new finite criteria and the
+      complete four-letter instance are provided here from source.
+  - id: https://github.com/math-optimization-problems/c91a-edit-distance/tree/cc2bfb4d318b90aceafba6fbae9d3acdb6af6180/upper-bound-lean
+    relationship: independent
+    note: >-
+      G. Du proves an upper bound on the same constant. No code or mathematical
+      bound from this formalization is required by the solution.
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Under Jiarui Xu's direction, AI agents developed the mathematical
+        arguments, selected parameters, wrote Lean proofs, implemented
+        the finite and sampling checks, ran the computations and prepared
+        the comparison interface. The proof environment uses Lean 4.36.0
+        and the pinned Mathlib revision.
+  notes: >-
+    The model identifier is from the Codex project conversation.
+    ChatGPT and Codex also assisted with literature comparison and
+    writing. The Codex record does not identify a model for any
+    separate ChatGPT session.
+review:
+  status: agent-reviewed
+  notes: >-
+    Jiarui Xu recompiled the Lean project and checked the lower-bound
+    statement against the definition of problem 91a. He also checked
+    the information and references in the earlier 91a catalogue submission.
+    AI agents reviewed the reasoning and ran the local proof checks.
+    No step-by-step human verification of the proof or independent
+    third-party replication is claimed.
+status:
+  scope: >-
+    The project contains the substantive proof. Fifteen deliberate placeholders
+    occur only in the Challenge statements. The counts below refer to the
+    solution. The limit concerns positive lengths, with independent uniform
+    binary words and unit edit costs. The finite tests do not bound runtime.
+    The potential equivalences allow the entire history. They do not imply
+    completeness of any family of finite windows. The probability bound
+    refers to the procedure under independent uniform draws. It does
+    not certify either endpoint of an observed interval.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: BinaryInput.script_minimum
+      file: Solution/Script91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: BinaryInput.uniform
+      file: Solution/Base91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Edit91.converges
+      file: Solution/Base91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.routing_iff
+      file: Solution/Dual91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.signed_iff
+      file: Solution/Dual91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.plan_iff
+      file: Solution/Optimum91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.optimum
+      file: Solution/Optimum91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.error_bound
+      file: Solution/Size91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.length_exists
+      file: Solution/Finite91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.finite_iff
+      file: Solution/Finite91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.moment_iff
+      file: Solution/Finite91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.confidence
+      file: Solution/Confidence91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Grid91.Dual.design
+      file: Solution/Example91.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Edit91.witness
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: Edit91.strict
+      file: Solution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    The proof uses integral powers in place of the note's real powers
+    and geometric means. The convergence statement includes an irrelevant
+    totalized value at zero. The deterministic numerical witness concerns width four only.
+    Search, efficiencies, the separate Python replay and its numerical
+    margins, illustrative length calculations on page 4,
+    pseudorandom generation, distance code, observations on page 9, prior
+    work and the larger native computations are outside the compared results.

@@ -1,0 +1,31 @@
+{
+  "sanitized": {
+    "settings": [
+      "g++",
+      "-std=c++20",
+      "-fwrapv",
+      "-march=native",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie"
+    ],
+    "stdout": "PASS tests 280 waves 203"
+  },
+  "exhaustive": {
+    "settings": [
+      "g++",
+      "-std=c++20",
+      "-fwrapv",
+      "-march=native",
+      "-O3"
+    ],
+    "stdout": "PASS tests 280 waves 203\ncommon suffix: 65536 ordered input pairs passed\n48 sample windows passed full dynamic programming"
+  },
+  "files": {
+    "control.cpp": "cb984d932c94272d3fbfc795ba21da97d43e50a57fdfa8600aabe77e52efae29",
+    "distance.cpp": "9cd8a140bcadb3a1b19cd0af4ec89c29263b2b447f347d648e20fb32e7ea3b1e",
+    "sample.bin": "3a425bf614ddecdf38ff47fb096c40c20a5ce5c069ec461a258b20ed7c357ca9",
+    "controls.py": "b592551eb727e0c86013a4bf28f660bcaef0fb762161805bf7e90f40e718c23e"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BinaryInput.script_minimum",
+    "BinaryInput.uniform",
+    "Edit91.converges",
+    "Grid91.Dual.routing_iff",
+    "Grid91.Dual.signed_iff",
+    "Grid91.Dual.plan_iff",
+    "Grid91.Dual.optimum",
+    "Grid91.Dual.error_bound",
+    "Grid91.Dual.length_exists",
+    "Grid91.Dual.finite_iff",
+    "Grid91.Dual.moment_iff",
+    "Grid91.Dual.confidence",
+    "Grid91.Dual.design",
+    "Edit91.witness",
+    "Edit91.strict"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

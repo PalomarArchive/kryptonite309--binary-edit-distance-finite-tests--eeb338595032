@@ -1,0 +1,158 @@
+{
+  "edition": {
+    "sample": "3a425bf614ddecdf38ff47fb096c40c20a5ce5c069ec461a258b20ed7c357ca9",
+    "source": "9cd8a140bcadb3a1b19cd0af4ec89c29263b2b447f347d648e20fb32e7ea3b1e",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "flags": [
+      "g++",
+      "-std=c++20",
+      "-O3",
+      "-fwrapv",
+      "-march=native",
+      "-Wall",
+      "-Wextra",
+      "-Wno-maybe-uninitialized",
+      "-Wno-uninitialized",
+      "-Werror"
+    ],
+    "plan": "0b5cbaaa42fbf6937413115c16ec26c23c294b33cc37ba14b23e520dc17f312b",
+    "test": "PASS tests 280 waves 203"
+  },
+  "started": "2026-12-22T06:08:20+00:00",
+  "results": {
+    "wave1": {
+      "mode": "wave",
+      "index": 1,
+      "distance": 1204505,
+      "seconds": 176.001,
+      "completed": "2026-12-22T06:11:16+00:00"
+    },
+    "wave5": {
+      "mode": "wave",
+      "index": 5,
+      "distance": 1204805,
+      "seconds": 176.352,
+      "completed": "2026-12-22T06:11:17+00:00"
+    },
+    "wave3": {
+      "mode": "wave",
+      "index": 3,
+      "distance": 1204600,
+      "seconds": 176.433,
+      "completed": "2026-12-22T06:11:17+00:00"
+    },
+    "wave0": {
+      "mode": "wave",
+      "index": 0,
+      "distance": 1204841,
+      "seconds": 176.756,
+      "completed": "2026-12-22T06:11:17+00:00"
+    },
+    "wave2": {
+      "mode": "wave",
+      "index": 2,
+      "distance": 1204902,
+      "seconds": 176.79,
+      "completed": "2026-12-22T06:11:17+00:00"
+    },
+    "wave4": {
+      "mode": "wave",
+      "index": 4,
+      "distance": 1204755,
+      "seconds": 178.566,
+      "completed": "2026-12-22T06:11:19+00:00"
+    },
+    "wave6": {
+      "mode": "wave",
+      "index": 6,
+      "distance": 1204467,
+      "seconds": 174.011,
+      "completed": "2026-12-22T06:14:10+00:00"
+    },
+    "wave7": {
+      "mode": "wave",
+      "index": 7,
+      "distance": 1204631,
+      "seconds": 173.856,
+      "completed": "2026-12-22T06:14:11+00:00"
+    },
+    "flat4": {
+      "mode": "flat",
+      "index": 4,
+      "distance": 1204755,
+      "seconds": 441.711,
+      "completed": "2026-12-22T06:15:42+00:00"
+    },
+    "flat0": {
+      "mode": "flat",
+      "index": 0,
+      "distance": 1204841,
+      "seconds": 441.844,
+      "completed": "2026-12-22T06:15:42+00:00"
+    },
+    "flat2": {
+      "mode": "flat",
+      "index": 2,
+      "distance": 1204902,
+      "seconds": 449.024,
+      "completed": "2026-12-22T06:15:49+00:00"
+    },
+    "flat3": {
+      "mode": "flat",
+      "index": 3,
+      "distance": 1204600,
+      "seconds": 451.885,
+      "completed": "2026-12-22T06:15:52+00:00"
+    },
+    "flat5": {
+      "mode": "flat",
+      "index": 5,
+      "distance": 1204805,
+      "seconds": 453.871,
+      "completed": "2026-12-22T06:15:54+00:00"
+    },
+    "flat1": {
+      "mode": "flat",
+      "index": 1,
+      "distance": 1204505,
+      "seconds": 458.455,
+      "completed": "2026-12-22T06:15:59+00:00"
+    },
+    "flat7": {
+      "mode": "flat",
+      "index": 7,
+      "distance": 1204631,
+      "seconds": 434.413,
+      "completed": "2026-12-22T06:18:32+00:00"
+    },
+    "flat6": {
+      "mode": "flat",
+      "index": 6,
+      "distance": 1204467,
+      "seconds": 435.564,
+      "completed": "2026-12-22T06:18:32+00:00"
+    }
+  },
+  "status": "passed",
+  "workers": 12,
+  "updated": "2026-12-22T06:18:32+00:00",
+  "finished": "2026-12-22T06:18:32+00:00",
+  "aggregate": 9637506,
+  "distances": [
+    1204841,
+    1204505,
+    1204902,
+    1204600,
+    1204755,
+    1204805,
+    1204467,
+    1204631
+  ],
+  "average": "4818753/16777216",
+  "conditional_interval": [
+    "880807417/3103784960",
+    "4831041/16777216"
+  ],
+  "population_assumption": "target law is independent uniform bits, conditional sampling interpretation",
+  "caution": "The result is a sample-based interval. The stored bits and the computational outputs have no intrinsic confidence level."
+}
